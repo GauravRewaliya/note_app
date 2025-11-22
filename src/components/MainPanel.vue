@@ -7,7 +7,12 @@
 
     <!-- Notes List -->
     <div class="notes-list">
-      <div v-for="note in notes" :key="note.id" class="note-item">
+      <div
+        v-for="note in notes"
+        :key="note.id"
+        class="note-item"
+        @click="handleOpenNote(note.id)"
+      >
         <h3>{{ note.title }}</h3>
         <p>{{ note.content }}</p>
         <div class="tags">
@@ -20,14 +25,37 @@
 
     <!-- Create Button at bottom right -->
     <button class="create-button">+</button>
+    <DialogModalBox
+      v-model:visible="show_modelpopup"
+      fullscreen="true"
+      title="View Note"
+    >
+      <NoteDetail @close="close" @update="update" />
+    </DialogModalBox>
   </div>
 </template>
 
 <script setup lang="ts">
+// https://terryz.github.io/docs-vue3/dialog/drawer.html
+import NoteDetail from "@/views/NoteDetail.vue";
+import { DialogModalBox } from "v-dialogs";
+
+const close = () => {
+  show_modelpopup.value = false;
+};
+const update = () => {
+  console.log("www");
+};
 import { useNotesStore } from "@/stores/notesStore";
+import { ref } from "vue";
 
 const notesStore = useNotesStore();
 const { notes } = notesStore;
+const show_modelpopup = ref(false);
+const handleOpenNote = (note_id: string) => {
+  show_modelpopup.value = true;
+  console.log(note_id);
+};
 </script>
 
 <style scoped>

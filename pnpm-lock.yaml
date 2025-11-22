@@ -14,6 +14,9 @@ importers:
       pinia:
         specifier: ^3.0.4
         version: 3.0.4(typescript@5.9.3)(vue@3.5.24(typescript@5.9.3))
+      v-dialogs:
+        specifier: ^3.1.1
+        version: 3.1.1(vue@3.5.24(typescript@5.9.3))
       vue:
         specifier: ^3.2.13
         version: 3.5.24(typescript@5.9.3)
@@ -3786,6 +3789,11 @@ packages:
   uuid@8.3.2:
     resolution: {integrity: sha512-+NYs2QeMWy+GWFOEm9xnn6HCDp0l7QBD7ml8zLUmJ+93Q5NF0NocErnwkTkXVFNiX3/fpC6afS8Dhb/gz7R7eg==}
     hasBin: true
+
+  v-dialogs@3.1.1:
+    resolution: {integrity: sha512-sYAnAgcTpCv2X3K8F0sM4bOd+FMTSINvRJ9JMp02NGTsyNF57P5R3ArRZwYzUE1+reaMEBOIsK/zFvUm/cD+ag==}
+    peerDependencies:
+      vue: ^3.5.13
 
   v8-compile-cache@2.4.0:
     resolution: {integrity: sha512-ocyWc3bAHBB/guyqJQVI5o4BZkPhznPYUG2ea80Gond/BgNWpap8TOmLSeeQG7bnh2KMISxskdADG59j7zruhw==}
@@ -8140,6 +8148,10 @@ snapshots:
   utils-merge@1.0.1: {}
 
   uuid@8.3.2: {}
+
+  v-dialogs@3.1.1(vue@3.5.24(typescript@5.9.3)):
+    dependencies:
+      vue: 3.5.24(typescript@5.9.3)
 
   v8-compile-cache@2.4.0: {}
 
