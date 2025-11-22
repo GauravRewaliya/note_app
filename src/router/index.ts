@@ -1,11 +1,21 @@
 import { createRouter, createWebHistory, RouteRecordRaw } from "vue-router";
-import HomeView from "../views/HomeView.vue";
+import NotesHome from "../views/NotesHome.vue";
+import NoteDetail from "../views/NoteDetail.vue";
 
 const routes: Array<RouteRecordRaw> = [
   {
     path: "/",
-    name: "home",
-    component: HomeView,
+    redirect: "/notes",
+  },
+  {
+    path: "/notes",
+    name: "notes",
+    component: NotesHome,
+  },
+  {
+    path: "/notes/:id",
+    name: "note-detail",
+    component: NoteDetail,
   },
 ];
 
