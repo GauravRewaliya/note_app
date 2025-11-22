@@ -10,9 +10,9 @@
 </template>
 
 <script setup lang="ts">
-import { useNotesStore } from "@/stores/notesStore";
+import { useNoteStore } from "@/stores/notesStore";
 
-const notesStore = useNotesStore();
+const notesStore = useNoteStore();
 </script>
 
 <style scoped>

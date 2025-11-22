@@ -24,37 +24,63 @@
     </div>
 
     <!-- Create Button at bottom right -->
-    <button class="create-button">+</button>
+    <button class="create-button" @click="createNote()">+</button>
     <DialogModalBox
       v-model:visible="show_modelpopup"
-      fullscreen="true"
+      :fullscreen="true"
       title="View Note"
     >
-      <NoteDetail @close="close" @update="update" />
+      <NoteDetail
+        @close="close"
+        :new_data="new_data"
+        :update_data="existing_data"
+      />
     </DialogModalBox>
   </div>
 </template>
 
 <script setup lang="ts">
 // https://terryz.github.io/docs-vue3/dialog/drawer.html
+import { ref } from "vue";
 import NoteDetail from "@/views/NoteDetail.vue";
 import { DialogModalBox } from "v-dialogs";
+import { useNoteStore } from "@/stores/notesStore";
+import { Note } from "@/types/note";
 
-const close = () => {
-  show_modelpopup.value = false;
-};
-const update = () => {
-  console.log("www");
-};
-import { useNotesStore } from "@/stores/notesStore";
-import { ref } from "vue";
-
-const notesStore = useNotesStore();
-const { notes } = notesStore;
+const new_data = ref<null | any>(null);
+const existing_data = ref<null | any>(null);
+const notesStore = useNoteStore();
+const { notes, getNote, AddNote, updateNote } = notesStore;
 const show_modelpopup = ref(false);
+
+const close = (payload: any) => {
+  show_modelpopup.value = false;
+  /* eslint-disable */
+  const data = payload.data
+  const is_create = payload.is_create
+  if (is_create == true) {
+    AddNote(data);
+  } else {
+    updateNote(data.id, data);
+  }
+  new_data.value = null;
+  existing_data.value = null;
+};
+
 const handleOpenNote = (note_id: string) => {
   show_modelpopup.value = true;
+  existing_data.value = getNote(note_id);
   console.log(note_id);
+};
+
+const createNote = () => {
+  show_modelpopup.value = true;
+  new_data.value = {
+    id: new Date().toISOString(),
+    title: "Untitlewwwwwwd",
+    content: "...",
+    tags: [],
+  };
 };
 </script>
 
