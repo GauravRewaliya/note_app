@@ -97,4 +97,8 @@ export const useNoteStore = defineStore("notes", {
       note.updated_at = new Date().toISOString();
     },
   },
+  persist: {
+    storage: localStorage, // optional
+    key: "notes_store", // optional
+  },
 });
