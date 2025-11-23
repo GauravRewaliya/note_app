@@ -7,11 +7,7 @@
       class="title-input"
     />
 
-    <textarea
-      v-model="data.content"
-      placeholder="Write something..."
-      class="content-box"
-    ></textarea>
+    <MarkdownEditor v-model="data.content" />
 
     <button class="save-btn" @click="closeAndSave">Save & Close</button>
   </div>
@@ -27,6 +23,7 @@ import {
   watchEffect,
 } from "vue";
 import type { Note } from "@/types/note";
+import MarkdownEditor from "@/components/MarkdownEditor.vue";
 
 const emit = defineEmits<{
   (e: "close", payload: { data: any; is_create: boolean }): void;
