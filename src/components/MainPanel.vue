@@ -2,13 +2,18 @@
   <div class="main-panel">
     <!-- Search Bar -->
     <div class="search-bar">
-      <input type="text" placeholder="Search notes..." class="search-input" />
+      <input
+        type="text"
+        placeholder="Search notes..."
+        class="search-input"
+        @input="searchNote"
+      />
     </div>
 
     <!-- Notes List -->
     <div class="notes-list">
       <div
-        v-for="note in notes"
+        v-for="note in filteredNotes"
         :key="note.id"
         class="note-item"
         @click="handleOpenNote(note.id)"
@@ -44,15 +49,23 @@
 import { ref } from "vue";
 import NoteDetail from "@/views/NoteDetail.vue";
 import { DialogModalBox } from "v-dialogs";
+import { storeToRefs } from "pinia";
 import { useNoteStore } from "@/stores/notesStore";
 import { Note } from "@/types/note";
 
 const new_data = ref<null | any>(null);
 const existing_data = ref<null | any>(null);
 const notesStore = useNoteStore();
-const { notes, getNote, AddNote, updateNote } = notesStore;
+
+const { filteredNotes } = storeToRefs(notesStore);
+const { getNote, AddNote, updateNote, setSearch } = notesStore;
+
 const show_modelpopup = ref(false);
 
+const searchNote = (e: Event) => {
+  const target = e.target as HTMLInputElement;
+  setSearch(target.value);
+};
 const close = (payload: any) => {
   show_modelpopup.value = false;
   /* eslint-disable */

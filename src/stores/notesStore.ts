@@ -1,5 +1,5 @@
 import { defineStore } from "pinia";
-import { Note } from "@/types/note";
+import type { Note } from "@/types/note";
 
 export const useNoteStore = defineStore("notes", {
   // ------------------------------------------------------
@@ -12,14 +12,19 @@ export const useNoteStore = defineStore("notes", {
         title: "First Note",
         tags: ["work"],
         content: "This is the first note",
+        created_at: new Date().toISOString(),
+        updated_at: new Date().toISOString(),
       },
       {
         id: "2",
         title: "Second Note",
         tags: ["personal"],
         content: "This is the second note",
+        created_at: new Date().toISOString(),
+        updated_at: new Date().toISOString(),
       },
     ],
+    search: "",
   }),
 
   // ------------------------------------------------------
@@ -30,14 +35,30 @@ export const useNoteStore = defineStore("notes", {
 
     getNote: (state) => (id: string) =>
       state.notes.find((n) => n.id === id) || null,
+
+    filteredNotes: (state) => {
+      if (!state.search.trim()) return state.notes;
+
+      const q = state.search.toLowerCase();
+
+      return state.notes.filter(
+        (n) =>
+          n.title.toLowerCase().includes(q) ||
+          n.content.toLowerCase().includes(q) ||
+          n.tags.some((t) => t.toLowerCase().includes(q))
+      );
+    },
   },
 
   // ------------------------------------------------------
   // ACTIONS (CRUD)
   // ------------------------------------------------------
   actions: {
+    setSearch(value: string) {
+      this.search = value;
+    },
+
     AddNote(data: Omit<Note, "id" | "created_at" | "updated_at">) {
-      console.log(data);
       const now = new Date().toISOString();
       this.notes.push({
         ...data,
