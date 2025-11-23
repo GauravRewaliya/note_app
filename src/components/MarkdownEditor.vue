@@ -6,8 +6,10 @@
 <!-- https://b3log.org/vditor/demo/vue.html -->
 <script setup>
 import { onMounted, ref, onBeforeUnmount, defineProps, defineEmits } from "vue";
+import { useNoteStore } from "@/stores/notesStore";
 import Vditor from "vditor";
 import "vditor/dist/index.css";
+const notesStore = useNoteStore();
 
 const vditor = ref(null);
 
@@ -42,6 +44,20 @@ onMounted(() => {
     outline: {
       enable: true,
       position: "left",
+    },
+    hint: {
+      parse: false,
+      extend: [
+        {
+          key: "@", // trigger
+          hint: (_, cursor, editor) => {
+            return notesStore.notes.map((note) => ({
+              html: `<div>${note.title}</div>`,
+              value: `[${note.title}](/notes/${note.id})`,
+            }));
+          },
+        },
+      ],
     },
     after() {
       vditor.value.setValue(props.modelValue);
