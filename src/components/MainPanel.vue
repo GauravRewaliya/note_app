@@ -16,7 +16,7 @@
         v-for="note in filteredNotes"
         :key="note.id"
         class="note-item"
-        @click="handleOpenNote(note.id)"
+        @click="$router.push(`/notes/${note.id}`)"
       >
         <h3>{{ note.title }}</h3>
         <p>{{ note.content }}</p>
@@ -29,71 +29,22 @@
     </div>
 
     <!-- Create Button at bottom right -->
-    <button class="create-button" @click="createNote()">+</button>
-    <DialogModalBox
-      v-model:visible="show_modelpopup"
-      :fullscreen="true"
-      title="View Note"
-    >
-      <NoteDetail
-        @close="close"
-        :new_data="new_data"
-        :update_data="existing_data"
-      />
-    </DialogModalBox>
+    <button class="create-button" @click="$router.push('/notes/new')">+</button>
   </div>
 </template>
 
 <script setup lang="ts">
 // https://terryz.github.io/docs-vue3/dialog/drawer.html
-import { ref } from "vue";
-import NoteDetail from "@/views/NoteDetail.vue";
-import { DialogModalBox } from "v-dialogs";
 import { storeToRefs } from "pinia";
 import { useNoteStore } from "@/stores/notesStore";
-import { Note } from "@/types/note";
-
-const new_data = ref<null | any>(null);
-const existing_data = ref<null | any>(null);
 const notesStore = useNoteStore();
 
 const { filteredNotes } = storeToRefs(notesStore);
-const { getNote, AddNote, updateNote, setSearch } = notesStore;
-
-const show_modelpopup = ref(false);
+const { setSearch } = notesStore;
 
 const searchNote = (e: Event) => {
   const target = e.target as HTMLInputElement;
   setSearch(target.value);
-};
-const close = (payload: any) => {
-  show_modelpopup.value = false;
-  /* eslint-disable */
-  const data = payload.data
-  const is_create = payload.is_create
-  if (is_create == true) {
-    AddNote(data);
-  } else {
-    updateNote(data.id, data);
-  }
-  new_data.value = null;
-  existing_data.value = null;
-};
-
-const handleOpenNote = (note_id: string) => {
-  show_modelpopup.value = true;
-  existing_data.value = getNote(note_id);
-  console.log(note_id);
-};
-
-const createNote = () => {
-  show_modelpopup.value = true;
-  new_data.value = {
-    id: new Date().toISOString(),
-    title: "Untitlewwwwwwd",
-    content: "...",
-    tags: [],
-  };
 };
 </script>
 

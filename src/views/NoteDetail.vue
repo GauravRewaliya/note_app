@@ -14,27 +14,16 @@
 </template>
 
 <script setup lang="ts">
-import {
-  onMounted,
-  onBeforeUnmount,
-  defineEmits,
-  defineProps,
-  ref,
-  watchEffect,
-} from "vue";
+import { useRoute, useRouter } from "vue-router";
+import { onMounted, onBeforeUnmount, ref } from "vue";
+import { useNoteStore } from "@/stores/notesStore";
+
 import type { Note } from "@/types/note";
 import MarkdownEditor from "@/components/MarkdownEditor.vue";
 
-const emit = defineEmits<{
-  (e: "close", payload: { data: any; is_create: boolean }): void;
-}>();
-
-const props = defineProps<{
-  new_data: Partial<Note> | null;
-  update_data: Note | null;
-}>();
-
-// This is the editable local copy
+const route = useRoute();
+const router = useRouter();
+const notesStore = useNoteStore();
 const data = ref<Partial<Note>>({});
 
 // ESC handler
@@ -43,18 +32,38 @@ function handleEsc(e: KeyboardEvent) {
 }
 
 // Save on close
-function closeAndSave() {
-  const is_create = !!props.new_data; // true = new note, false = update
-  emit("close", { data: data.value, is_create });
+function closeAndSave(this: any) {
+  if (route.params.id === "new") {
+    notesStore.AddNote(data.value);
+  } else {
+    notesStore.updateNote(data.value.id, data.value);
+  }
+  router.push("/notes");
 }
 
 onMounted(() => {
   document.addEventListener("keydown", handleEsc);
-});
 
-// Keep data synced with whichever prop is active
-watchEffect(() => {
-  data.value = props.new_data ?? props.update_data ?? {};
+  const id = route.params.id as string;
+  if (id === "new") {
+    data.value = {
+      id: new Date().toISOString(),
+      title: "",
+      content: "",
+      tags: [],
+    };
+    return;
+  }
+
+  // fetch note from store
+  const note = notesStore.getNote(id);
+  if (!note) {
+    // optional: redirect to 404 or notes list
+    router.push("/notes");
+    return;
+  }
+
+  data.value = { ...note };
 });
 
 onBeforeUnmount(() => {
