@@ -18,12 +18,20 @@
         class="note-item"
         @click="$router.push(`/notes/${note.id}`)"
       >
-        <h3>{{ note.title }}</h3>
-        <p>{{ note.content }}</p>
-        <div class="tags">
-          <span v-for="tag in note.tags" :key="tag" class="tag">
-            {{ tag }}
-          </span>
+        <div class="left_auto">
+          <h3>{{ note.title }}</h3>
+          <p>{{ note.content }}</p>
+          <div class="tags">
+            <span v-for="tag in note.tags" :key="tag" class="tag">
+              {{ tag }}
+            </span>
+          </div>
+        </div>
+        <div class="right">
+          <span class="material-symbols-outlined" @click="deleteNote(note.id)"
+            >delete</span
+          >
+          <span class="material-symbols-outlined">keep</span>
         </div>
       </div>
     </div>
@@ -40,7 +48,7 @@ import { useNoteStore } from "@/stores/notesStore";
 const notesStore = useNoteStore();
 
 const { filteredNotes } = storeToRefs(notesStore);
-const { setSearch } = notesStore;
+const { setSearch, deleteNote } = notesStore;
 
 const searchNote = (e: Event) => {
   const target = e.target as HTMLInputElement;
@@ -132,5 +140,22 @@ const searchNote = (e: Event) => {
 
 .create-button:hover {
   background-color: #1565c0;
+}
+.note-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.left_auto {
+  flex: 1; /* TAKE FULL REMAINING SPACE */
+  min-width: 0; /* allow text to shrink inside */
+}
+
+.right {
+  display: flex;
+  gap: 10px;
+  flex-shrink: 0; /* DON’T SHRINK */
+  align-items: center;
 }
 </style>
