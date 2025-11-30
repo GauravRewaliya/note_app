@@ -9,12 +9,6 @@
   </aside>
 </template>
 
-<script setup lang="ts">
-import { useNoteStore } from "@/stores/notesStore";
-
-const notesStore = useNoteStore();
-</script>
-
 <style scoped>
 .sidebar {
   width: 250px;
